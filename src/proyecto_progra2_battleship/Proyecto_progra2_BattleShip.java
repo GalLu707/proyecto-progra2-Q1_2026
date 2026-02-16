@@ -9,15 +9,14 @@ public class Proyecto_progra2_BattleShip {
 
     
     public static void main(String[] args) {
-      ElGui g = new ElGui();
-      g.VentanaRegistro();
-    
+//      ElGui g = new ElGui();
+//      g.VentanaRegistro();
+//    
 
 
-
-//battleshipEstetica be = new battleshipEstetica();
-//be.mostrarT().setVisible(true);
-//     
+battleshipEstetica be = new battleshipEstetica();
+be.mostrarT().setVisible(true);
+     
     }
     
 }

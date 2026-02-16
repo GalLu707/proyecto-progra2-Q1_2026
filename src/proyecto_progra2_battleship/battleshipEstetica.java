@@ -12,6 +12,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.GridLayout;
+import java.awt.event.MouseEvent;
 import java.io.IOException;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -36,27 +37,21 @@ public class battleshipEstetica extends JPanel {
    private int barcosColocados= 0;
    private int turnoDeColocacion= 1;
    private boolean faseAtaque = false;
-   private int turnoAtaque = 1;
-   
-   
+   private int turnoActual = 1;
+   Battleshiplogic logica1 = new Battleshiplogic();
+   Battleshiplogic logica2 = new Battleshiplogic();
+   Barco barcoSeleccionado = null;
+   int BarcosPuestos1=0;
+   int BarcosPuestos2=0;
+   boolean haActurno = false;
+   boolean haPuestoBarcoEnEsteTurno = false;
+boolean haDisparadoEnEsteTurno = false;
     private int[][] tableroLogico = new int[Filas][Columnas];
     
     public battleshipEstetica(){
         this.setOpaque(false);
     }
-
- public void procesarAccion(){
-     Congifuracion cg = new Congifuracion();
-//     int limite= cg.getCantidadBarcos();
-//     
-//     if(!faseAtaque){
-//         Battleshiplogic loac =(turnoDeColocacion==1)? logicaJ1:logicaJ2;
-//
-//         if(loac.insertarBarco(fila, columna, barco, faseAtaque))
-//                 }
-//     
-     
- }
+   
     
     
     
@@ -64,22 +59,38 @@ public class battleshipEstetica extends JPanel {
     
     @Override
    protected void paintComponent(Graphics d){
-       super.paintComponent(d);
-       
+       super.paintComponent(d);   
        int size = Math.min(getWidth(), getHeight())/8;
-       Color colorBorde = new Color(0,12,181);
+       
+       Color colorMar = (turnoActual==1 )? new Color(0,191,255): new Color(200,20,60);
+       Color ColorOscuro = colorMar.darker();
+       
+       Color colorBarco = new Color(135,153,181);
+       
+       Battleshiplogic logicaActiva =(turnoActual==1)? logica1: logica2;
+       int[][] mp = logicaActiva.getMapa();
+       Congifuracion cf = new Congifuracion();
+       
            for(int i = 0; i<Filas; i++){
                for (int j = 0; j < Columnas; j++) {
                    
-                   if((i+j)%2==0){
-                       d.setColor(new Color(0 ,191, 255));
-                   }else{
-                        d.setColor(new Color(0 ,181, 255));
-                   }
-                   d.fillRect(j * size, i* size, size, size);
+                   if (mp[i][j] == 1 && cf.isTutorial()) { 
+                d.setColor(colorBarco);
+            } else {
+                
+                d.setColor(((i + j) % 2 == 0) ? colorMar : ColorOscuro);
+            }
+                   //d.setColor(((i+j)%2 ==0)? colorMar: ColorOscuro);
+                   d.fillRect(j* size, i*size, size, size);
                    
-                   d.setColor(colorBorde);
-                   d.drawRect(j* size, i*size, size, size);
+                   d.setColor(new Color(0,12,181));
+                   d.drawRect(j*size, i*size, size, size);
+                  // Battleshiplogic logicaAc =(turnoActual ==1 )? logica1: logica2;
+//                   if(logicaAc.getMapa()[i][j]==1){
+//                       d.setColor(Color.DARK_GRAY);
+//                       d.fillOval(j*size+5, i*size +5, size-10, size -10);
+//                   }
+//                 
                }
    }
        
@@ -165,88 +176,24 @@ public class battleshipEstetica extends JPanel {
        izq.add(btnConfirmar);
        izq.add(info);
        
-       
-       //lado derecho de la pantalla
-       
+       Iniciar.addActionListener(e->{
+           Congifuracion ff = new Congifuracion();
+           int limite = ff.getBarcosPermitidos();
+           
+           if(BarcosPuestos1== limite && BarcosPuestos2 == limite){
+               faseAtaque = true;
+               JOptionPane.showMessageDialog(null, "barcos listos para la batalla");
+           }else{
+               JOptionPane.showMessageDialog(null, "ambos jugadores deben de tener "+ limite+ "de barcos puestos");
+           }
+       });
 
-  
-//        // turno
-//        LblTurno = new JLabel("esperando Inicio...");
-//        LblTurno.setFont(uuu);
-//        LblTurno.setForeground(Color.WHITE);
-//       // LblTurno.setAlignmentX(Component.CENTER_ALIGNMENT);
-//        
-//        //panel para los botones pros
-//       JPanel minipanel = new JPanel(new GridLayout(2,1,5,5));
-//       minipanel.setOpaque(false);
-//       minipanel.setMaximumSize(new Dimension(250,250));
-
-//       btnConfirmar.setAlignmentX(Component.CENTER_ALIGNMENT);
-//       
-//       
-
-//        
-//        
-//        JPanel panelB = new JPanel();
-//        panelB.add(LblTurno);
-//
-//        
-//        
-//        
-//        
-//        panelB.setLayout(new BoxLayout(panelB, BoxLayout.Y_AXIS));
-//        
-//        Retirada.setFont(new Font("Comic Sans MS", Font.BOLD, 0x14));
-//        ponerBarcos.setFont(new Font("Comic Sans MS", Font.BOLD, 0x14));
-//        info.setFont(new Font("Comic Sans MS", Font.BOLD, 0x14));
-//        
-//        panelB.add(LblTurno);
-//        panelB.add(User1);
-//        panelB.add(User2);
-//        
-//        
-//        panelB.add(ponerBarcos);
-//        
-//        panelB.add(Retirada);
-//        
-//        panelB.add(info);
-//        hori.setSelected(true);
-//        
-
-//        
-//        dentro.add(new JLabel("orientacion"));
-//        dentro.add(hori);
-//        dentro.add(vertical);
-//        panelB.add(dentro);
-//        panelB.add(minipanel);
-//        dentro.add(Box.createVerticalStrut(15));
-//        dentro.add(btnConfirmar);
-//        
-//        hori.addActionListener(e->{
-//        if(hori.isSelected()){
-//            vertical.setSelected(false);
-//   
-//        }
-//    });
-//        
-//        vertical.addActionListener(e->{
-//            if(vertical.isSelected()){
-//            hori.setSelected(false);
-//           }
-//        });
-////        JTextField posicion = new JTextField();
-//        
-//        
-//        
-//        
-//        panelB.setOpaque(false);
-//        panelB.setBorder(BorderFactory.createEmptyBorder(100, 100, 300, 350));
-//
-//        Plate.add(panelB, BorderLayout.SOUTH);
-//        
-//
-//        
         ponerBarcos.addActionListener(e->{ 
+            if(barcoSeleccionado== null){
+                JOptionPane.showMessageDialog(null, "selecione un tipo de barco primero");
+                return;
+            }
+            
             String filaStr = JOptionPane.showInputDialog(null, "Ingrese la fila del barco", "posicionamiento", JOptionPane.QUESTION_MESSAGE);
             String colStr = JOptionPane.showInputDialog(null, "Ingrese la fila del barco", "posicionamiento", JOptionPane.QUESTION_MESSAGE);
             
@@ -255,8 +202,14 @@ public class battleshipEstetica extends JPanel {
                     int fila= Integer.parseInt(filaStr.trim())-1;
                     int colu= Integer.parseInt(colStr.trim())-1;
                     
-                    if(fila>=0 && fila <8 && colu>=0 && colu<8){
-                        //metodo para colocar barco
+                    Battleshiplogic LogicaActiva =(turnoActual==1)?logica1:logica2;
+                    boolean esVert = vertical.isSelected();
+                    
+                    if(LogicaActiva.insertarBarco(fila, colu, barcoSeleccionado, esVert)){
+                        if(turnoActual ==1)BarcosPuestos1++;
+                        else BarcosPuestos2++;
+                        haActurno = true;
+                        repaint();
                     }else{
                         JOptionPane.showMessageDialog(null, "Fuera de rango");
                     }
@@ -270,10 +223,64 @@ public class battleshipEstetica extends JPanel {
           
             
         });
-//        
-//        Plate.setOpaque(true);
-//     
 
+        Retirada.addActionListener(e->{
+            
+        });
+        btnConfirmar.addActionListener(e->{
+        
+    if (!haActurno) {
+        JOptionPane.showMessageDialog(null, "No has realizado ninguna acción este turno.");
+        return;
+    }
+
+    
+    turnoActual = (turnoActual == 1) ? 2 : 1;
+    haActurno = false; 
+    
+    String colorMsg = (turnoActual == 1) ? "Azul (J1)" : "Rojo (J2)";
+    JOptionPane.showMessageDialog(null, "Turno cambiado. Tablero: " + colorMsg);
+    
+    repaint(); // Esto dispara el color en paintComponent
+
+        });
+        tipoB.addActionListener(e->{
+            
+
+    String[] opciones = {"Portaaviones (5)", "Acorazado (4)", "Submarino (3)", "Destructor (2)"};
+    String seleccion = (String) JOptionPane.showInputDialog(null, "Seleccione un barco:", 
+            "Tipo de Barco", JOptionPane.QUESTION_MESSAGE, null, opciones, opciones[0]);
+
+    if (seleccion != null) {
+        if (seleccion.contains("Portaaviones")) barcoSeleccionado = new portaaviones();
+        else if (seleccion.contains("Acorazado")) barcoSeleccionado = new Acorazado();
+        else if (seleccion.contains("Submarino")) barcoSeleccionado = new Submarino();
+        else if (seleccion.contains("Destructor")) barcoSeleccionado = new Destructor();
+        
+       
+    }
+
+        });
+
+        Iniciar.addActionListener(e->{
+            Congifuracion cf = new Congifuracion();
+    int limite = cf.getBarcosPermitidos();
+    
+    
+//    if (barcosPuestosJ1 == limite && barcosPuestosJ2 == limite) {
+//        faseAtaque = true;
+//        modoTutorial = false; // Opcional: Desactivar tutorial al iniciar la batalla real
+//        JOptionPane.showMessageDialog(null, "¡La batalla comienza! Turno de ataque para el Jugador 1.");
+//        turnoActual = 1;
+//        repaint();
+//    } else {
+//        int faltantes = (turnoActual == 1) ? (limite - barcosPuestosJ1) : (limite - barcosPuestosJ2);
+//        JOptionPane.showMessageDialog(null, "Aún faltan " + faltantes + " barcos por colocar.");
+//    }
+
+            
+            
+        });
 
        
         dere.add(tablero, BorderLayout.CENTER);
@@ -304,5 +311,40 @@ public void cambiarTurno(){
     LblTurno.setForeground(turno == 1? Color.CYAN : Color.ORANGE);
 }
 
+    private void cambiarTurnoCompleto() {
+    turnoActual = (turnoActual == 1) ? 2 : 1;
     
+    // Reiniciamos las banderas para el siguiente jugador
+    haPuestoBarcoEnEsteTurno = false;
+    haDisparadoEnEsteTurno = false;
+    
+    // El mensaje indica el cambio de color
+    String color = (turnoActual == 1) ? "Azul" : "Rojo";
+    JOptionPane.showMessageDialog(null, "Turno del Jugador " + turnoActual + " (Tablero " + color + ")");
+    
+    repaint(); // Esto llamará al paintComponent con el nuevo color
+}
+    
+    // Dentro de tu MouseListener del tablero
+//public void mouseClicked(MouseEvent e) {
+//    if (!faseAtaque) {
+//        if (barcoSeleccionado == null) {
+//            JOptionPane.showMessageDialog(null, "Primero selecciona un tipo de barco.");
+//            return;
+//        }
+//
+//        Battleshiplogic logicaActiva = (turnoActual == 1) ? logica1 : logica2;
+//        
+//        // Intentar insertar
+//        if (logicaActiva.insertarBarco(filaClic, colClic, barcoSeleccionado, btnVertical.isSelected())) {
+//            haPuestoBarcoEnEsteTurno = true; // <--- ¡Acción validada!
+//            barcoSeleccionado = null; // Resetear selección para que elija otro
+//            repaint();
+//        }
+//    } else {
+//        // Lógica de disparo
+//        haDisparadoEnEsteTurno = true; // <--- ¡Acción validada!
+//        repaint();
+//    }
+//}
 }

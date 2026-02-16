@@ -22,74 +22,23 @@ import javax.swing.JRadioButton;
 import javax.swing.JToggleButton;
 
 public class Congifuracion {
-    private JRadioButton reasy, rnormal, rexpert, rgenious;  
-    private ButtonGroup grupodifi;
-    private int BarcosP;
-    private String Dificul;
-    
-    private int barcosPermitidos; 
+  
+
+    private int barcosPermitidos=4; 
     private boolean tutorial = true;// luego en false deberia ser modo arcade
-    
-    
-    
-    public void setConfi(String dif, int cant){
-        this.Dificul = dif;
-        this.BarcosP = cant;
+
+    public int getBarcosPermitidos() {
+        return barcosPermitidos;
     }
 
-    public void setTutorial(boolean tutorial) {
-        this.tutorial = tutorial;
+    public boolean isTutorial() {
+        return tutorial;
     }
     
-       
-    public void crearPanelD(JPanel contenedor){
-        reasy = new JRadioButton("modo facil(5 barcos)");
-        rnormal = new JRadioButton("modo Normal(4 barcos)");
-        rexpert = new JRadioButton("modo experto(2 barcos)");
-        rgenious = new JRadioButton("modo genious(1 barcos)");
-        
-        grupodifi = new ButtonGroup();
-        grupodifi.add(reasy);
-        grupodifi.add(rnormal);
-        grupodifi.add(rexpert);
-        grupodifi.add(rgenious);
-        
-        rnormal.setSelected(true);
-        
-        
-
-        contenedor.add(reasy);
-        contenedor.add(rnormal);
-        contenedor.add(rexpert);
-        contenedor.add(rgenious);
-        
-    }
-
-    public String getDificutadSelec() {
-        if (reasy.isSelected()) {
-            return "easy";
-        } else if (rexpert.isSelected()) {
-            return "experto";
-        } else if (rgenious.isSelected()) {
-            return "genio";
-        }
-        
-        return "normal";
-        
-    }
     
-    public int getCantidadBarcos(){
-        String dif = getDificutadSelec();
-        switch(dif){
-            case "easy": return 5;
-            case "experto": return 2;
-            case "genio": return 1;
-            
-            default: return 4;
-        }
-    }
-
     
+  
+      
     //parte grafica-------------------------------------------------
     
 public JFrame Confi(){
@@ -156,24 +105,34 @@ public JFrame dificul(){
     
     
     PanelF cont = new PanelF("src/Imagenes/fondobs.jpg");
-    
+
+    JToggleButton ModoFacil = new JToggleButton("Modo facil");
+    JToggleButton ModoNormal = new JToggleButton("Modo Normal");
+    JToggleButton ModoExperto = new JToggleButton("Modo Experto");
+    JToggleButton ModoGenious = new JToggleButton("Modo Genious");
     JButton confirmar = new JButton("confirmar");
     JButton regresar = new JButton("regresar");
-    
-    pantaC.add(cont);
-  
-    cont.add(regresar);
-     cont.add(confirmar);
-    crearPanelD(c);
-    cont.add(c);
-   cont.setBorder(BorderFactory.createEmptyBorder(300, 350, 300, 350));
- cont.setLayout(new GridLayout(1, 1, 10, 0));
-   pantaC.setLayout(new GridLayout(0, 1, 10, 0));
 
-   confirmar.addActionListener(e->{
-       
-       
-       
+    pantaC.add(cont);
+
+    cont.add(regresar);
+    cont.add(confirmar);
+    
+    cont.add(ModoFacil);
+    cont.add(ModoNormal);
+    cont.add(ModoExperto);
+    cont.add(ModoGenious);
+    
+    
+    cont.add(c);
+    cont.setBorder(BorderFactory.createEmptyBorder(300, 350, 300, 350));
+    cont.setLayout(new GridLayout(5, 2, 10, 20));
+    pantaC.setLayout(new GridLayout(1, 1, 10, 0));
+
+    confirmar.addActionListener(e -> {
+
+Confi().setVisible(true);
+        pantaC.dispose();
        
    });
     
@@ -182,9 +141,31 @@ public JFrame dificul(){
         pantaC.dispose();
         
     });
-    
-    
-    
+    // lo que hacen los botonees
+    ModoFacil.addActionListener(e->{
+        ModoNormal.setSelected(false);
+        ModoExperto.setSelected(false);
+        ModoGenious.setSelected(false);
+        this.barcosPermitidos =5;
+    });
+    ModoNormal.addActionListener(e->{
+        ModoFacil.setSelected(false);
+        ModoExperto.setSelected(false);
+        ModoGenious.setSelected(false);
+        this.barcosPermitidos =4;
+    });
+    ModoExperto.addActionListener(e->{
+        ModoFacil.setSelected(false);
+        ModoNormal.setSelected(false);
+        ModoGenious.setSelected(false);
+        this.barcosPermitidos =2;
+    });
+    ModoGenious.addActionListener(e->{
+        ModoFacil.setSelected(false);
+        ModoExperto.setSelected(false);
+        ModoNormal.setSelected(false);
+        this.barcosPermitidos =1;
+    });
     
     
     
@@ -208,22 +189,39 @@ public JFrame mododejue(){
     JButton confirmar = new JButton("confirmar");
     
     pantaC.add(cont);
-  
-    cont.add(tuto);
+      cont.add(tuto);
     cont.add(modoarcade);
-    cont.add(confirmar);
-    cont.add(regresar);
     
-   pantaC.setLayout(new GridLayout(1, 1, 10, 0));
+   cont.add(confirmar);
+    cont.add(regresar);
+  
+    
+    
+    
+   pantaC.setLayout(new GridLayout(1, 1, 10, 50));
+   cont.setLayout(new GridLayout(2, 2, 10, 20));
    cont.setBorder(BorderFactory.createEmptyBorder(300, 350, 300, 350));
 
     
+   
+   
+   tuto.addActionListener(e->{
+       modoarcade.setSelected(false);
+       
+   });
+   modoarcade.addActionListener(e->{
+       tuto.setSelected(false);
+       this.tutorial= false;
+   });
     regresar.addActionListener(e->{
         Confi().setVisible(true);
         pantaC.dispose();
         
     });
-    
+    confirmar.addActionListener(e->{
+       Confi().setVisible(true);
+        pantaC.dispose(); 
+    });
     
     
     
